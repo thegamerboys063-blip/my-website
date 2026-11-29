@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gamer | Live</title>
+<style>
+  :root {
+    --bg: #0a0614;
+    --panel: #120a24;
+    --pink: #ff2e9a;
+    --cyan: #3ef2ff;
+    --text: #e9e6ff;
+    --muted: #8d86b5;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    background:
+      linear-gradient(transparent 95%, rgba(62,242,255,.08) 95%) 0 0 / 100% 4px,
+      radial-gradient(ellipse at top, #2a0f4a 0%, var(--bg) 60%);
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255,46,154,.4);
+    background: rgba(10,6,20,.8);
+    position: sticky; top: 0; z-index: 5;
+  }
+  .logo {
+    font-weight: 800; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--cyan); text-shadow: 0 0 12px rgba(62,242,255,.7);
+  }
+  nav a {
+    color: var(--text); text-decoration: none; margin-left: 18px;
+    font-size: .95rem; letter-spacing: .05em;
+  }
+  nav a:hover { color: var(--pink); }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 0 0 8px;
+    text-shadow: 0 0 18px rgba(255,46,154,.6);
+  }
+  .tag { color: var(--muted); margin: 0 0 28px; }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--pink); color: #fff; font-weight: 700;
+    padding: 4px 12px; border-radius: 4px; letter-spacing: .1em; font-size: .8rem;
+  }
+  .live-badge::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+    animation: blink 1.2s infinite;
+  }
+  @keyframes blink { 50% { opacity: .2; } }
+  .player {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; margin-top: 14px;
+    background: #000; border: 2px solid var(--cyan);
+    box-shadow: 0 0 24px rgba(62,242,255,.35);
+  }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .fallback {
+    position: absolute; inset: 0; display: none;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 20px; color: var(--muted);
+  }
+  .cta {
+    display: inline-block; margin-top: 18px; padding: 12px 22px;
+    background: transparent; color: var(--cyan); border: 2px solid var(--cyan);
+    text-decoration: none; font-weight: 700; letter-spacing: .08em;
+  }
+  .cta:hover { background: var(--cyan); color: #000; }
+  .cta.pink { color: var(--pink); border-color: var(--pink); }
+  .cta.pink:hover { background: var(--pink); color: #000; }
+  .cards {
+    display: grid; gap: 16px; margin-top: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .card {
+    background: var(--panel); border: 1px solid rgba(62,242,255,.3);
+    padding: 20px;
+  }
+  .card h3 { margin: 0 0 8px; color: var(--pink); }
+  .card p { margin: 0; color: var(--muted); line-height: 1.5; }
+  footer {
+    text-align: center; color: var(--muted); font-size: .85rem;
+    padding: 24px; border-top: 1px solid rgba(255,46,154,.25);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">The Gamer</div>
+  <nav>
+    <a href="#live">Live</a>
+    <a href="#about">About</a>
+    <a href="https://www.youtube.com/@TheGamerLiveStream" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://discord.gg/zW2SkePu4K" target="_blank" rel="noopener">Discord</a>
+  </nav>
+</header>
+
+<main>
+  <h1>THE GAMER</h1>
+  <p class="tag">Live gameplay, commentary and chaos. Hosted by Sai.</p>
+
+  <section id="live">
+    <span class="live-badge" id="status">LIVE</span>
+    <div class="player">
+      <iframe id="stream"
+        src=""
+        title="The Gamer live stream"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+      <div class="fallback" id="fallback">
+        No stream is live right now. Check back soon or watch the latest on YouTube.
+      </div>
+    </div>
+    <a class="cta" href="https://www.youtube.com/@TheGamerLiveStream/live" target="_blank" rel="noopener">WATCH ON YOUTUBE</a>
+    <a class="cta pink" href="https://www.youtube.com/@TheGamerLiveStream?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE</a>
+    <a class="cta" href="https://discord.gg/zW2SkePu4K" target="_blank" rel="noopener">JOIN DISCORD</a>
+  </section>
+
+  <section id="about" class="cards">
+    <div class="card">
+      <h3>Live Gameplay</h3>
+      <p>Catch streams as they happen, with chat and real-time reactions.</p>
+    </div>
+    <div class="card">
+      <h3>Videos</h3>
+      <p>Full uploads, highlights and clips from past streams on the channel.</p>
+    </div>
+    <div class="card">
+      <h3>Community</h3>
+      <p>Join the conversation, share your runs and be part of the crew.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  &copy; 2026 The Gamer &middot; @TheGamerLiveStream
+</footer>
+
+<script>
+  // Paste your channel ID here (it starts with "UC"). Find it on YouTube Studio under
+  // Settings > Channel > Advanced settings, or on your channel's page source.
+  const CHANNEL_ID = "UC_PASTE_YOUR_CHANNEL_ID_HERE";
+
+  const frame = document.getElementById("stream");
+  const fallback = document.getElementById("fallback");
+  const status = document.getElementById("status");
+
+  if (CHANNEL_ID.startsWith("UC") && CHANNEL_ID.length > 10 && !CHANNEL_ID.includes("PASTE")) {
+    frame.src = "https://www.youtube.com/embed/live_stream?channel=" + encodeURIComponent(CHANNEL_ID);
+  } else {
+    frame.remove();
+    fallback.style.display = "flex";
+    status.textContent = "SETUP NEEDED";
+  }
+</script>
+</body>
+</html>
